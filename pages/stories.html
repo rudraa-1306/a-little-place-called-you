@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Stories | A Little Place Called About You</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #EEE5E8;
+        }
+
+        .story-page {
+            min-height: 100vh;
+            max-width: 1000px;
+            margin: auto;
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        .story-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #88749B;
+        }
+
+        .story-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(45px, 7vw, 75px);
+            color: #632D43;
+            font-weight: 500;
+            margin: 25px 0 15px;
+        }
+
+        .story-intro {
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            color: #88749B;
+            margin-bottom: 35px;
+        }
+
+        .book-art {
+            width: 190px;
+            height: 165px;
+            object-fit: contain;
+            display: block;
+            margin: 20px auto 55px;
+        }
+
+        .story-card {
+            position: relative;
+            background: #F7F0E5;
+            border: 1px solid #C49A55;
+            outline: 1px solid #C49A55;
+            outline-offset: -8px;
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 750px;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(99, 45, 67, 0.06);
+        }
+
+        .story-card::before {
+            content: "❧";
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #C49A55;
+            font-size: 20px;
+        }
+
+        .story-card::after {
+            content: "❧";
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            color: #C49A55;
+            font-size: 20px;
+        }
+
+        .chapter {
+            color: #A77B48;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .story-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #632D43;
+            font-size: 34px;
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        .story-card p {
+            color: #65545B;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .story-card button {
+            margin-top: 22px;
+            background: #632D43;
+            color: #F7F0E5;
+            border: 1px solid #632D43;
+            padding: 12px 22px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s ease;
+        }
+
+        .story-card button:hover {
+            background: transparent;
+            color: #632D43;
+        }
+
+        .story-hidden {
+            display: none;
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid #D9C5A5;
+            animation: reveal 0.6s ease;
+        }
+
+        .story-hidden p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: #632D43;
+        }
+
+        .story-ending {
+            font-family: 'Dancing Script', cursive;
+            color: #88749B;
+            font-size: 27px;
+            margin: 65px 0 35px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 13px 25px;
+            border: 1px solid #C49A55;
+            color: #632D43;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #632D43;
+            color: #F7F0E5;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .story-card {
+                padding: 40px 25px;
+            }
+
+            .story-card h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="story-page">
+
+        <p class="story-label">
+            A LITTLE BOOK OF YOU
+        </p>
+
+        <h1 class="story-title">
+            The Stories
+        </h1>
+
+        <p class="story-intro">
+            Every person is a collection of little stories.
+            These are a few of yours.
+        </p>
+
+        <img
+            class="book-art"
+            src="../assets/illustrations/book.png"
+            alt="Vintage illustrated open book"
+        >
+
+        <!-- CHAPTER ONE -->
+
+        <section class="story-card">
+
+            <span class="chapter">CHAPTER I</span>
+
+            <h2>The Begginning </h2>
+
+            <p>
+                Two souls exsisted separtely; not knowing there time to actully live has came...
+            </p>
+
+            <button onclick="revealStory('story1', this)">
+                Turn the page →
+            </button>
+
+            <div class="story-hidden" id="story1">
+
+                <p>
+                   Never knew someone can mean this much to me in a very short time FR!! Like 
+                   to be drenching in essance of you soul completely is another level of feeling to live
+                   .I swearrr you meannn a goddamnn univers to me for sureee!!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAPTER TWO -->
+
+        <section class="story-card">
+
+            <span class="chapter">CHAPTER II</span>
+
+            <h2>Somewhere Between Us</h2>
+
+            <p>
+               Perhapes the distance between two people is not always measured in steps and 
+               for us god choose...
+            </p>
+
+            <button onclick="revealStory('story2', this)">
+                Turn the page →
+            </button>
+
+            <div class="story-hidden" id="story2">
+
+             <p>
+                ...To wave it through fleeting glances. I don't really know when excetly the things
+                started feeling diffrent , or when your prsence began carrying a warmth i can't quite put in Words
+                All i ever know is somewher between that small convos, the walks ,the laughter and the moments 
+                that felt ordinary back then ,I started feeling kind of comfort i hadm't known i was looking for.
+                There is something about you that make even smallest moments feels special , something that stays long 
+                after the moment has passed . And parhaps that's what makes it more soothing.
+            </p>
+            </div>
+
+        </section>
+
+
+        <!-- CHAPTER THREE -->
+
+        <section class="story-card">
+
+            <span class="chapter">CHAPTER III</span>
+
+            <h2>My Favourite Kind of Plot Twist</h2>
+
+            <p>
+                Out of all the unexpected things life brings, meeting you
+                has become one of my favourite parts of the story cuz
+            </p>
+
+            <button onclick="revealStory('story3', this)">
+                Turn the page →
+            </button>
+
+            <div class="story-hidden" id="story3">
+
+                <p>
+                    what do you mean if this were a book, I wouldn't want to rush to
+                    the last page. I'd rather enjoy every chapter with you.every line every paragraph and every sentance 
+                    with you .How can someone be this this this much of "excetly what i wanted" code i can't even belive !!
+                </p>
+
+            </div>
+
+        </section>
+
+        <p class="story-ending">
+            Some stories are better when they keep going. ♡
+        </p>
+
+        <a href="../index.html" class="back-button">
+            ← Go back to our little world
+        </a>
+
+    </main>
+
+    <script>
+        function revealStory(id, button) {
+            const story = document.getElementById(id);
+
+            if (story.style.display === "block") {
+                story.style.display = "none";
+                button.textContent = "Turn the page →";
+            } else {
+                story.style.display = "block";
+                button.textContent = "Close this chapter ↑";
+            }
+        }
+    </script>
+
+</body>
+</html>

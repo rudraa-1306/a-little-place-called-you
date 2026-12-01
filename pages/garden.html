@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Garden | A Little Place Called About You</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #EEE5E8;
+        }
+
+        .garden-page {
+            min-height: 100vh;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .garden-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #88749B;
+        }
+
+        .garden-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(45px, 7vw, 75px);
+            font-weight: 500;
+            color: #632D43;
+            margin: 25px 0 15px;
+        }
+
+        .garden-intro {
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            color: #88749B;
+        }
+
+        .tulip-art {
+            width: 190px;
+            height: 175px;
+            object-fit: contain;
+            display: block;
+            margin: 35px auto 55px;
+        }
+
+        .garden-card {
+            position: relative;
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 50px 30px;
+
+            background: #F7F0E5;
+
+            border: 1px solid #C49A55;
+            outline: 1px solid #C49A55;
+            outline-offset: -8px;
+
+            box-shadow: 0 8px 25px rgba(99, 45, 67, 0.06);
+        }
+
+        .garden-card::before {
+            content: "❧";
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #C49A55;
+            font-size: 20px;
+        }
+
+        .garden-card::after {
+            content: "❧";
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            color: #C49A55;
+            font-size: 20px;
+        }
+
+        .garden-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 500;
+            color: #632D43;
+            margin: 18px 0 25px;
+        }
+
+        .garden-card p:not(.garden-label) {
+            font-family: 'Dancing Script', cursive;
+            font-size: 23px;
+            color: #79566D;
+            line-height: 1.9;
+        }
+
+        .garden-footer {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            color: #632D43;
+            margin: 70px 0 35px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 13px 25px;
+            border: 1px solid #C49A55;
+            color: #632D43;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #632D43;
+            color: #F7F0E5;
+        }
+
+        @media (max-width: 600px) {
+            .garden-card {
+                padding: 45px 22px;
+            }
+
+            .garden-card h2 {
+                font-size: 30px;
+            }
+
+            .garden-card p:not(.garden-label) {
+                font-size: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="garden-page">
+
+        <p class="garden-label">
+            A LITTLE BOTANICAL JOURNAL SIR
+        </p>
+
+        <h1 class="garden-title">
+           Most Welcome to the Garden
+        </h1>
+
+        <p class="garden-intro">
+            For someone who finds beauty in little things...
+        </p>
+
+        <img
+            class="tulip-art"
+            src="../assets/illustrations/tulip.png"
+            alt="A vintage illustration of a maroon tulip"
+        >
+
+        <section class="garden-card">
+
+            <p class="garden-label">
+                SPECIMEN NO. 001
+            </p>
+
+            <h2>The Favourite Flower</h2>
+
+            <p>
+                A tulip, simple and beautiful.
+                Somehow, it feels right that this
+                is your favourite flower.like Ofcourse
+            </p>
+
+        </section>
+
+        <section class="garden-card">
+
+            <p class="garden-label">
+                A LITTLE OBSERVATION
+            </p>
+
+            <h2>Things that make your world beautiful</h2>
+
+            <p>
+                Winter morning sunshine.
+                <br>
+                Fresh green grass.
+                <br>
+                Mountains standing quietly in the distance.(just like us)
+                <br>
+                And little things that make ordinary
+                days feel special...Very Special
+            </p>
+
+        </section>
+
+        <section class="garden-card">
+
+            <p class="garden-label">
+                A NOTE FROM THE GARDENER
+            </p>
+
+            <h2>Something I wanted you to know</h2>
+
+            <p>
+                If I could plant a little garden
+                filled with all the things you love
+                I think I'd spend a lot of time
+                sitting there with you.
+            </p>
+
+        </section>
+
+        <footer class="garden-footer">
+            Planted with love, exclusively for you. ♡
+        </footer>
+
+        <a href="../index.html" class="back-button">
+            ← Go back to our little world
+        </a>
+
+    </main>
+
+</body>
+</html>

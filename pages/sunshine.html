@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Sunshine | A Little Place Called About You</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #EEE5E8;
+        }
+
+        .sunshine-page {
+            min-height: 100vh;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .sunshine-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #88749B;
+        }
+
+        .sunshine-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(45px, 7vw, 75px);
+            font-weight: 500;
+            color: #632D43;
+            margin: 25px 0 15px;
+        }
+
+        .sunshine-intro {
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            color: #88749B;
+        }
+
+        .sunshine-art {
+            width: 220px;
+            height: 190px;
+            object-fit: contain;
+            display: block;
+            margin: 35px auto 55px;
+        }
+
+        .sunshine-card {
+            position: relative;
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 50px 30px;
+
+            background: #F7F0E5;
+            border: 1px solid #C49A55;
+            outline: 1px solid #C49A55;
+            outline-offset: -8px;
+
+            box-shadow: 0 8px 25px rgba(99, 45, 67, 0.06);
+        }
+
+        .sunshine-card::before {
+            content: "❧";
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #C49A55;
+            font-size: 20px;
+        }
+
+        .sunshine-card::after {
+            content: "❧";
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            color: #C49A55;
+            font-size: 20px;
+        }
+
+        .sunshine-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 500;
+            color: #632D43;
+            margin: 18px 0 25px;
+        }
+
+        .sunshine-favourites {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .sunshine-favourites span {
+            padding: 14px 18px;
+            background: #EEE5E8;
+            color: #632D43;
+            font-size: 14px;
+            border: 1px solid #D9C8BD;
+        }
+
+        .closing-note {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: #88749B;
+            line-height: 1.8;
+            margin-top: 35px;
+        }
+
+        .sunshine-footer {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            color: #632D43;
+            margin: 65px 0 35px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 13px 25px;
+            border: 1px solid #C49A55;
+            color: #632D43;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #632D43;
+            color: #F7F0E5;
+        }
+
+        @media (max-width: 600px) {
+            .sunshine-card {
+                padding: 45px 22px;
+            }
+
+            .sunshine-card h2 {
+                font-size: 30px;
+            }
+
+            .sunshine-favourites span {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="sunshine-page">
+
+        <p class="sunshine-label">
+            A LITTLE COLLECTION OF SUNSHINE
+        </p>
+
+        <h1 class="sunshine-title">
+            A Little Bit of Sunshine
+        </h1>
+
+        <p class="sunshine-intro">
+            Some people make ordinary days feel like sunshine and it's you...
+        
+        </p>
+
+        <img
+            class="sunshine-art"
+            src="../assets/illustrations/sunshine.png"
+            alt="Vintage watercolor sunrise illustration"
+        >
+
+        <section class="sunshine-card">
+
+            <p class="sunshine-label">
+                A LITTLE OBSERVATION
+            </p>
+
+            <h2>Little things with traces of you in them...</h2>
+
+            <div class="sunshine-favourites">
+                <span>☀ Winter morning sunshine</span>
+                <span>🏔 Mountains in the distance</span>
+                <span>🌷 A patch of tulips</span>
+                <span>🌿 Fresh green grass</span>
+            </div>
+
+            <p class="closing-note">
+                Perhaps that's why I find so many beautiful
+                little things reminding me of you.
+            </p>
+
+        </section>
+
+        <footer class="sunshine-footer">
+            A little sunshine, saved just for you. ♡
+        </footer>
+
+        <a href="../index.html" class="back-button">
+            ← Go back to our little world
+        </a>
+
+    </main>
+
+</body>
+</html>

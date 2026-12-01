@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Place Called About You</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+        <div class="logo">A little place called about you ♡</div>
+        <div class="nav-note">made with love</div>
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="sun"></div>
+
+        <div class="hero-content">
+
+            <p class="small-heading">
+                A LITTLE CORNER OF THE UNIVERSE
+            </p>
+
+            <h1>
+                A Little Place<br>
+                Called About You
+            </h1>
+
+            <p class="subtitle">
+                Somewhere between the sunshine
+                and a thousand little memories,
+                there's a place worth keeping.
+            </p>
+
+            <button class="enter-button"
+                onclick="enterWorld()">
+
+                Come on in ♡
+
+            </button>
+
+        </div>
+
+        <div class="hero-bottom">
+            ☀ Made especially for you ☀
+        </div>
+
+    </section>
+
+
+    <!-- Countdown -->
+
+    <section class="countdown-section" id="countdown">
+
+        <p class="section-label">A LITTLE DAY WORTH WAITING FOR</p>
+
+        <h2>Until your special day...</h2>
+
+        <div class="timer">
+
+            <div>
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div>
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div>
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div>
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p class="countdown-note">
+            Some days are simply worth celebrating.
+        </p>
+
+    </section>
+
+
+    <!-- Hidden Universe -->
+
+    <section class="universe" id="universe">
+
+        <p class="section-label">A WORLD OF LITTLE THINGS</p>
+
+        <h2>Wander a little...</h2>
+
+        <p class="universe-description">
+            There are little things everywhere.
+            Some are waiting to be discovered.
+        </p>
+
+        <div class="universe-grid">
+
+            <a href="pages/sunshine.html" class="universe-card">
+    <img class="card-illustration" src="assets/illustrations/sunshine.png" alt="Sunrise">
+    <h3>The Sunshine</h3>
+    <p>A little warmth, just for you.</p>
+</a>
+
+           <a href="pages/garden.html" class="universe-card">
+    <img class="card-illustration" src="assets/illustrations/tulip.png" alt="Tulip">
+    <h3>The Garden</h3>
+    <p>Little things that bloom.</p>
+</a>
+
+          <a href="pages/letters.html" class="universe-card">
+    <img class="card-illustration" src="assets/illustrations/envelope.png" alt="Vintage envelope">
+    <h3>The Letters</h3>
+    <p>Words waiting to be read.</p>
+</a>
+
+          <a href="pages/mountains.html" class="universe-card">
+    <img class="card-illustration" src="assets/illustrations/mountain.png" alt="Snowy mountains">
+    <h3>The Mountains</h3>
+    <p>Somewhere between here and forever.</p>
+</a>
+           <a href="pages/stories.html" class="universe-card">
+    <img class="card-illustration" src="assets/illustrations/book.png" alt="Open vintage book">
+    <h3>The Stories</h3>
+    <p>A few pages worth remembering.</p>
+</a>
+
+           <a href="pages/secret.html" class="universe-card">
+    <img class="card-illustration" src="assets/illustrations/key.png" alt="Antique key">
+    <h3>The Little Secret</h3>
+    <p>Perhaps there's something hidden.</p>
+</a>
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>Made with a little extra love ♡</p>
+
+        <p class="footer-name">For Kavya, always.</p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+<!-- LITTLE MUSIC PLAYER -->
+
+<div class="music-player">
+
+    <audio id="backgroundMusic" loop>
+        <source src="assets/music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <span class="music-note">♫</span>
+
+    <div class="music-info">
+        <span class="music-title">A little melody</span>
+        <span class="music-subtitle">Just for you ♡</span>
+    </div>
+
+    <button id="musicToggle" type="button" aria-label="Play background music">
+        ▶
+    </button>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const music = document.getElementById("backgroundMusic");
+    const musicButton = document.getElementById("musicToggle");
+
+    musicButton.addEventListener("click", async function () {
+
+        if (music.paused) {
+            try {
+                await music.play();
+                musicButton.textContent = "Ⅱ";
+            } catch (error) {
+                console.error("Music playback error:", error);
+                alert("Unable to play music. Please check the audio file.");
+            }
+        } else {
+            music.pause();
+            musicButton.textContent = "▶";
+        }
+
+    });
+
+});
+</script>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,588 @@
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #F7F0E5;
+    color: #632D43;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+    background: #F7F0E5;
+}
+
+.logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+}
+
+.nav-note {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 680px;
+    background:
+    linear-gradient(
+        to bottom,
+        rgba(247, 240, 229, 0.08),
+        rgba(99, 45, 67, 0.12)
+    ),
+    url("../assets/image/winter-sunrise.png");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+
+/* SUN */
+
+.sun {
+    display: none;
+}
+
+@keyframes sunrise {
+
+    from {
+        transform: translateY(15px);
+    }
+
+    to {
+        transform: translateY(-15px);
+    }
+
+}
+
+
+/* HERO TEXT */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    padding: 45px 55px;
+    max-width: 850px;
+
+    background: rgba(247, 240, 229, 0.30);
+
+    backdrop-filter: blur(1px);
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    border-radius: 4px;
+
+    box-shadow: 0 10px 40px rgba(60, 35, 50, 0.08);
+}
+.small-heading,
+.section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 82px);
+    font-weight: 500;
+    line-height: 1.05;
+    margin-bottom: 25px;
+}/* VINTAGE ORNAMENT */
+
+.hero h1::after {
+    content: "✦  ❀  ✦";
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    color: #A77B48;
+    letter-spacing: 8px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+
+/* BUTTON */
+
+.enter-button {
+    padding: 15px 35px;
+    border: 1px solid #632D43;
+    background: #632D43;
+    color: white;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.enter-button:hover {
+    background: transparent;
+    color: #632D43;
+    transform: translateY(-4px);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+
+/* COUNTDOWN */
+
+/* VINTAGE COUNTDOWN */
+
+.countdown-section {
+    position: relative;
+    width: min(900px, calc(100% - 40px));
+    margin: 90px auto;
+    padding: 75px 35px;
+    text-align: center;
+
+    background: #F7F0E5;
+
+    border: 1px solid #C49A55;
+    outline: 1px solid #C49A55;
+    outline-offset: 7px;
+
+    box-shadow: 0 12px 35px rgba(99, 45, 67, 0.08);
+}
+
+.countdown-section::before {
+    content: "☀";
+    display: block;
+    font-size: 38px;
+    color: #C49A55;
+    margin-bottom: 25px;
+}
+
+.countdown-section .section-label {
+    color: #88749B;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.countdown-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: #632D43;
+    margin-bottom: 45px;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.timer div {
+    min-width: 115px;
+    padding: 22px 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background: #EEE5E8;
+    border: 1px solid #D9C8BD;
+}
+
+.timer span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: #632D43;
+}
+
+.timer small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #88749B;
+}
+
+.countdown-note {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: #79566D;
+    margin-top: 40px;
+}
+
+
+/* UNIVERSE */
+
+/* VINTAGE BOTANICAL POSTCARDS */
+
+.universe {
+    padding: 110px 8%;
+    text-align: center;
+    background: #EEE5E8;
+}
+
+.universe .section-label {
+    color: #88749B;
+}
+
+.universe h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 500;
+    color: #632D43;
+    margin-bottom: 20px;
+}
+
+.universe-description {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: #79566D;
+    margin-bottom: 65px;
+}
+
+/* POSTCARD GRID */
+
+.universe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    box-sizing: border-box;
+}
+
+.universe-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.universe-card img.card-illustration {
+    width: 150px;
+    height: 130px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 18px;
+}
+
+/* INDIVIDUAL POSTCARDS */
+
+.universe-card {
+    position: relative;
+    padding: 45px 25px;
+    min-height: 260px;
+
+    background: #F7F0E5;
+
+    border: 1px solid #C49A55;
+
+    outline: 1px solid #C49A55;
+    outline-offset: -8px;
+
+    box-shadow: 0 8px 20px rgba(99, 45, 67, 0.06);
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* CORNER DECORATION */
+
+.universe-card::before {
+    content: "❧";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+
+    color: #C49A55;
+    font-size: 20px;
+}
+
+.universe-card::after {
+    content: "❧";
+    position: absolute;
+    bottom: 15px;
+    right: 18px;
+
+    color: #C49A55;
+    font-size: 20px;
+}
+
+/* POSTCARD ILLUSTRATIONS */
+
+.universe-card span {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+/* TITLES */
+
+.universe-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: #632D43;
+    margin-bottom: 12px;
+}
+
+/* DESCRIPTIONS */
+
+.universe-card p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 19px;
+    color: #88749B;
+}
+
+/* HOVER EFFECT */
+
+.universe-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+
+    box-shadow: 0 15px 30px rgba(99, 45, 67, 0.12);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .universe-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .universe-card {
+        padding: 35px 15px;
+        min-height: 230px;
+    }
+
+    .universe h2 {
+        font-size: 40px;
+    }
+
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px;
+    text-align: center;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.footer-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-note {
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .universe-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .universe-card {
+        padding: 25px 10px;
+    }
+
+    .countdown-section h2,
+    .universe h2 {
+        font-size: 38px;
+    }
+
+    .timer {
+        gap: 22px;
+    }
+
+    .timer span {
+        font-size: 42px;
+    } }
+/* HERO ENTRANCE ANIMATION */
+
+.hero-content {
+    animation: appear 1.5s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* POSTCARD LINKS */
+
+.universe-card {
+    display: block;
+    text-decoration: none !important;
+    color: #632D43;
+}
+
+.universe-card:link,
+.universe-card:visited,
+.universe-card:hover,
+.universe-card:active {
+    text-decoration: none !important;
+}
+
+/* POSTCARD ILLUSTRATIONS */
+
+.card-illustration {
+    width: 150px;
+    height: 130px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 18px;
+    transition: transform 0.35s ease;
+}
+
+.universe-card:hover .card-illustration {
+    transform: translateY(-6px) scale(1.05);
+}
+
+/* POSTCARD TEXT */
+
+.universe-card h3,
+.universe-card p {
+    text-decoration: none !important;
+}
+
+/* RESPONSIVE POSTCARD GRID */
+
+@media (max-width: 768px) {
+    .universe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .universe-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+    /* LITTLE MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 17px;
+    background: rgba(247, 240, 229, 0.96);
+
+    border: 1px solid #C49A55;
+    outline: 1px solid #C49A55;
+    outline-offset: -5px;
+
+    box-shadow: 0 5px 20px rgba(99, 45, 67, 0.12);
+}
+
+.music-note {
+    color: #88749B;
+    font-size: 25px;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.music-title {
+    color: #632D43;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+}
+
+.music-subtitle {
+    color: #88749B;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#musicToggle {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #C49A55;
+    border-radius: 50%;
+    background: #632D43;
+    color: #F7F0E5;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#musicToggle:hover {
+    transform: scale(1.1);
+    background: #88749B;
+}
+
+@media (max-width: 500px) {
+    .music-player {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 13px;
+    }
+}
