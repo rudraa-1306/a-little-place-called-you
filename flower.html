@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Flower For You</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #32151f;
+            color: #ead9ce;
+            font-family: Georgia, serif;
+            min-height: 100vh;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 65px;
+            padding: 45px;
+        }
+
+        .flower-container {
+            width: 48%;
+            height: 75vh;
+            min-height: 400px;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .details {
+            width: 42%;
+            max-width: 480px;
+        }
+
+        .eyebrow {
+            color: #bd9b83;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(35px, 5vw, 58px);
+            font-weight: normal;
+            margin-bottom: 12px;
+            color: #f0d9d0;
+        }
+
+        .botanical {
+            font-style: italic;
+            color: #c6a6a3;
+            font-size: 16px;
+            margin-bottom: 38px;
+        }
+
+        .divider {
+            width: 65px;
+            height: 1px;
+            background: #b99b69;
+            margin-bottom: 30px;
+        }
+
+        .reason-label {
+            color: #bd9b83;
+            letter-spacing: 3px;
+            font-size: 10px;
+            margin-bottom: 18px;
+        }
+
+        .reason {
+            font-size: 17px;
+            line-height: 2;
+            color: #e2cfc8;
+        }
+
+        .back {
+            margin-top: 45px;
+            padding: 13px 24px;
+            border: 1px solid #b99b69;
+            background: transparent;
+            color: #ead9ce;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-family: Georgia, serif;
+        }
+
+        .back:hover {
+            background: #6b3545;
+        }
+
+        @media (max-width: 750px) {
+            .page {
+                flex-direction: column;
+                gap: 10px;
+                padding: 25px;
+            }
+
+            .flower-container {
+                width: 100%;
+                height: 45vh;
+            }
+
+            .details {
+                width: 100%;
+                text-align: center;
+            }
+
+            .divider {
+                margin: 25px auto;
+            }
+
+            .reason {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <div class="flower-container" id="flowerScene"></div>
+
+        <section class="details">
+
+            <div class="eyebrow">A LITTLE PIECE OF YOU</div>
+
+            <h1 id="flowerName"></h1>
+
+            <div class="botanical" id="botanicalName"></div>
+
+            <div class="divider"></div>
+
+            <div class="reason-label">WHY I CHOSE THIS FOR YOU</div>
+
+            <p class="reason" id="flowerReason"></p>
+
+            <button class="back" onclick="location.href='index.html'">
+                BACK TO OUR BOUQUET
+            </button>
+
+        </section>
+
+    </main>
+
+    <script type="module">
+
+        import * as THREE from
+        "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+        import * as Edelweiss from "./assets/flowers/edelweiss.js";
+        import * as ForgetMeNot from "./assets/flowers/forget-me-not.js";
+        import * as Snowdrop from "./assets/flowers/snowdrop.js";
+        import * as PinkLotus from "./assets/flowers/pink-lotus.js";
+        import * as Wisteria from "./assets/flowers/wisteria.js";
+        import * as Gardenia from "./assets/flowers/gardenia.js";
+        import * as Tulip from "./assets/flowers/lady-tulip.js";
+        import * as Jacaranda from "./assets/flowers/jacaranda.js";
+        import * as KingProtea from "./assets/flowers/king-protea.js";
+
+
+        // FLOWER INFORMATION
+
+        const flowers = {
+
+            "edelweiss": {
+                name: "Edelweiss",
+                botanical: "Leontopodium nivale",
+                reason: "Because some things are rare, quiet and precious without ever asking to be noticed. You remind me of that kind of beauty."
+                ,
+                module: Edelweiss
+            },
+
+            "forget-me-not": {
+                name: "Forget-me-not",
+                botanical: "Myosotis",
+                reason: "Because no matter how ordinary a day becomes, I never want you to forget how deeply you are loved, even in the smallest moments.",
+                module: ForgetMeNot
+            },
+
+            "snowdrop": {
+                name: "Snowdrop",
+                botanical: "Galanthus",
+                reason: "Because even after the coldest days, something gentle finds its way back into the world. You remind me that softness can be its own kind of strength.",
+                module: Snowdrop
+            },
+
+            "pink-lotus": {
+                name: "Pink Sacred Lotus",
+                botanical: "Nelumbo nucifera",
+                reason: "Because there is something beautiful about a heart that keeps its softness despite everything around it. This flower reminds me of the warmth and peace I find in you.",
+                module: PinkLotus
+            },
+
+            "wisteria": {
+                name: "Wisteria",
+                botanical: "Wisteria sinensis",
+                reason: "Because some feelings cannot be contained in a single moment. They keep growing, unfolding and finding new ways to reach someone. That is how my affection for you feels.",
+                module: Wisteria
+            },
+
+            "gardenia": {
+                name: "Gardenia",
+                botanical: "Gardenia jasminoides",
+                reason: "Because your presence has a quiet warmth that stays with me long after the moment has passed. Like this flower, you make ordinary things feel special.",
+                module: Gardenia
+            },
+
+            "pink-tulip": { 
+                name: "Pink Tulip",
+                botanical: "Tulipa",
+                reason: "Because you deserve a love that is gentle, sincere and chosen every single day. And because a tulip will always remind me of you.",
+                module: Tulip
+            },
+
+            "jacaranda": {
+                name: "Jacaranda",
+                botanical: "Jacaranda mimosifolia",
+                reason: "Because you make life feel a little more colourful without even trying. I want to remember all the beautiful little moments that bloom because you are in them.",
+                module: Jacaranda
+            },
+
+            "king-protea": {
+                name: "King Protea",
+                botanical: "Protea cynaroides",
+                reason: "Because there is strength in being different, and beauty in being unapologetically yourself. I hope you always see how extraordinary you are.",
+                module: KingProtea
+            }
+
+        };
+
+
+        // GET SELECTED FLOWER
+
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get("flower");
+
+        const selected = flowers[slug];
+
+        if (!selected) {
+
+            document.getElementById("flowerName").textContent =
+                "A flower for you";
+
+            document.getElementById("flowerReason").textContent =
+                "I couldn't find this flower. Please return to our bouquet.";
+
+        } else {
+
+            document.getElementById("flowerName").textContent =
+                selected.name;
+
+            document.getElementById("botanicalName").textContent =
+                selected.botanical;
+
+            document.getElementById("flowerReason").textContent =
+                selected.reason;
+
+
+            // CREATE FLOWER
+
+            const factory = Object.values(selected.module).find(
+                item => typeof item === "function"
+            );
+
+            if (factory) {
+
+                const flower = factory(THREE);
+
+                const scene = new THREE.Scene();
+
+                scene.background = new THREE.Color("#32151f");
+
+                const camera = new THREE.PerspectiveCamera(
+                    40,
+                    1,
+                    0.1,
+                    100
+                );
+
+                camera.position.set(0, 0.4, 5.5);
+                camera.lookAt(0, 0, 0);
+
+                const renderer = new THREE.WebGLRenderer({
+                    antialias: true,
+                    alpha: false
+                });
+
+                const container =
+                    document.getElementById("flowerScene");
+
+                container.appendChild(renderer.domElement);
+
+                renderer.setPixelRatio(
+                    Math.min(window.devicePixelRatio, 2)
+                );
+
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+                scene.add(flower);
+
+                flower.scale.setScalar(1.2);
+
+                scene.add(
+                    new THREE.AmbientLight(0xffffff, 1.8)
+                );
+
+                const light = new THREE.DirectionalLight(
+                    0xffe5c2,
+                    3
+                );
+
+                light.position.set(3, 5, 5);
+                scene.add(light);
+
+                const fill = new THREE.DirectionalLight(
+                    0xd6b5ff,
+                    1.5
+                );
+
+                fill.position.set(-4, 2, -3);
+                scene.add(fill);
+
+
+                function resize() {
+
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+
+                    renderer.setSize(width, height);
+
+                }
+
+                resize();
+
+                window.addEventListener("resize", resize);
+
+
+                function animate() {
+
+                    requestAnimationFrame(animate);
+
+                    flower.rotation.y += 0.003;
+
+                    renderer.render(scene, camera);
+
+                }
+
+                animate();
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
