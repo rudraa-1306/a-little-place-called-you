@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ten Little Things About You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+
+/* --------------------------------
+   BASE
+-------------------------------- */
+
+:root {
+    --paper: #e2cba8;
+    --paper-light: #ead9bb;
+    --paper-dark: #c4a47d;
+    --ink: #39221f;
+    --wine: #642b35;
+    --wine-dark: #421d27;
+    --gold: #967044;
+    --brown: #76543c;
+    --olive: #656044;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+
+    background-color: #8f7258;
+
+    background-image:
+        radial-gradient(ellipse at 10% 15%, rgba(45, 25, 20, .32), transparent 35%),
+        radial-gradient(ellipse at 90% 80%, rgba(60, 30, 25, .30), transparent 38%),
+        radial-gradient(ellipse at 50% 50%, rgba(226, 203, 168, .20), transparent 65%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(62, 39, 27, .08) 0px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(62, 39, 27, .06) 0px,
+            transparent 1px,
+            transparent 5px
+        );
+}
+
+/* Paper grain and ink stains */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: .34;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 3% 10%, rgba(39, 20, 17, .8), transparent 13%),
+        radial-gradient(ellipse at 97% 35%, rgba(39, 20, 17, .65), transparent 11%),
+        radial-gradient(ellipse at 12% 92%, rgba(39, 20, 17, .7), transparent 12%),
+        radial-gradient(ellipse at 88% 95%, rgba(39, 20, 17, .6), transparent 10%);
+
+    mix-blend-mode: multiply;
+}
+
+/* --------------------------------
+   BACKGROUND DETAILS
+-------------------------------- */
+
+.background-mark {
+    position: fixed;
+    color: rgba(59, 31, 28, .25);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mark-one {
+    top: 10%;
+    left: 5%;
+    font-size: 18px;
+    transform: rotate(-12deg);
+}
+
+.mark-two {
+    bottom: 12%;
+    right: 5%;
+    font-size: 21px;
+    transform: rotate(8deg);
+}
+
+.ink-blot {
+    position: fixed;
+    width: 120px;
+    height: 120px;
+    border-radius: 48% 52% 61% 39%;
+    background: rgba(47, 24, 22, .22);
+    filter: blur(12px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.blot-one {
+    top: 7%;
+    right: 12%;
+    transform: rotate(25deg) scale(.8);
+}
+
+.blot-two {
+    bottom: 8%;
+    left: 8%;
+    transform: rotate(-35deg) scale(1.1);
+}
+
+/* --------------------------------
+   MAIN PAGE
+-------------------------------- */
+
+.page {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --------------------------------
+   HEADER
+-------------------------------- */
+
+.top-note {
+    font-family: 'IM Fell English', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #e0c49a;
+    opacity: .9;
+    margin-bottom: 17px;
+    text-align: center;
+}
+
+.heading {
+    text-align: center;
+    color: #f0dcb9;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 66px);
+    font-weight: 400;
+    line-height: 1.05;
+    text-shadow: 2px 3px 4px rgba(32, 16, 16, .5);
+}
+
+.heading span {
+    display: block;
+    color: #d5b17f;
+    font-family: 'Mrs Saint Delafield', cursive;
+    font-size: clamp(48px, 7vw, 75px);
+    margin-top: 3px;
+    transform: rotate(-3deg);
+}
+
+.header-line {
+    width: 170px;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #b89560,
+        transparent
+    );
+    margin: 22px auto 14px;
+}
+
+.intro {
+    max-width: 500px;
+    text-align: center;
+    color: #e4cfad;
+    font-size: 19px;
+    line-height: 1.5;
+    font-style: italic;
+    letter-spacing: .3px;
+}
+
+/* --------------------------------
+   CARD AREA
+-------------------------------- */
+
+.carousel-area {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 465px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    perspective: 1500px;
+}
+
+.carousel {
+    width: 280px;
+    height: 385px;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.card {
+    width: 280px;
+    height: 385px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-style: preserve-3d;
+    transition:
+        transform .8s cubic-bezier(.2,.7,.2,1),
+        opacity .8s ease;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .85s cubic-bezier(.2,.7,.2,1);
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    overflow: hidden;
+
+    background-color: var(--paper);
+
+    background-image:
+        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.28), transparent 45%),
+        radial-gradient(ellipse at 80% 90%, rgba(108,72,44,.14), transparent 45%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(83, 57, 37, .05) 0px,
+            transparent 1px,
+            transparent 4px
+        );
+
+    box-shadow:
+        0 14px 30px rgba(25, 12, 12, .45),
+        inset 0 0 25px rgba(92, 57, 33, .17);
+}
+
+.card-front {
+    border: 1px solid #a98960;
+    padding: 13px;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    border: 1px solid #a98960;
+    padding: 17px;
+}
+
+/* Card border */
+
+.card-front::before,
+.card-back::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(103, 65, 45, .65);
+    pointer-events: none;
+}
+
+.card-front::after,
+.card-back::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(103, 65, 45, .24);
+    pointer-events: none;
+}
+
+/* --------------------------------
+   CARD FRONT
+-------------------------------- */
+
+.card-number {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    font-family: 'IM Fell English', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--wine);
+}
+
+.front-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 17px;
+    position: relative;
+    z-index: 2;
+}
+
+.engraving {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 20px;
+    color: var(--wine);
+    opacity: .88;
+}
+
+.engraving svg {
+    width: 100%;
+    height: 100%;
+}
+
+.front-small {
+    font-family: 'IM Fell English', serif;
+    color: var(--brown);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.front-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 400;
+    color: var(--wine-dark);
+    line-height: 1.2;
+    max-width: 215px;
+}
+
+.front-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: #745744;
+    font-size: 16px;
+    margin-top: 13px;
+}
+
+.front-bottom {
+    position: absolute;
+    bottom: 26px;
+    font-family: 'IM Fell English', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--brown);
+    text-transform: uppercase;
+}
+
+.corner {
+    position: absolute;
+    font-family: 'IM Fell English', serif;
+    font-size: 21px;
+    color: var(--gold);
+}
+
+.corner-tl {
+    top: 14px;
+    left: 15px;
+}
+
+.corner-tr {
+    top: 14px;
+    right: 15px;
+}
+
+.corner-bl {
+    bottom: 14px;
+    left: 15px;
+}
+
+.corner-br {
+    bottom: 14px;
+    right: 15px;
+}
+
+/* --------------------------------
+   CARD BACK
+-------------------------------- */
+
+.back-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    padding: 24px 20px;
+}
+
+.back-number {
+    font-family: 'IM Fell English', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 17px;
+    text-transform: uppercase;
+}
+
+.back-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine-dark);
+    line-height: 1.2;
+    margin-bottom: 19px;
+    font-weight: 500;
+}
+
+.back-divider {
+    width: 75px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 19px;
+}
+
+.back-text {
+    font-size: 19px;
+    line-height: 1.48;
+    color: #4d352b;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.back-signature {
+    font-family: 'Mrs Saint Delafield', cursive;
+    font-size: 35px;
+    color: var(--wine);
+    margin-top: 18px;
+    transform: rotate(-4deg);
+}
+
+.back-ornament {
+    position: absolute;
+    bottom: 19px;
+    font-family: 'IM Fell English', serif;
+    color: var(--gold);
+    font-size: 17px;
+}
+
+/* --------------------------------
+   CAROUSEL POSITIONS
+-------------------------------- */
+
+.card.active {
+    transform: translateX(0) scale(1) rotateY(0);
+    z-index: 5;
+    opacity: 1;
+}
+
+.card.left {
+    transform: translateX(-205px) scale(.78) rotateY(16deg);
+    z-index: 3;
+    opacity: .78;
+}
+
+.card.right {
+    transform: translateX(205px) scale(.78) rotateY(-16deg);
+    z-index: 3;
+    opacity: .78;
+}
+
+.card.hidden-left {
+    transform: translateX(-390px) scale(.58) rotateY(25deg);
+    z-index: 1;
+    opacity: 0;
+}
+
+.card.hidden-right {
+    transform: translateX(390px) scale(.58) rotateY(-25deg);
+    z-index: 1;
+    opacity: 0;
+}
+
+/* --------------------------------
+   CONTROLS
+-------------------------------- */
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 8px;
+}
+
+.nav-button {
+    width: 43px;
+    height: 43px;
+    border: 1px solid #b18c5b;
+    border-radius: 50%;
+    background: rgba(55, 29, 27, .3);
+    color: #ead4ad;
+    font-family: 'IM Fell English', serif;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.nav-button:hover {
+    background: #e0c49a;
+    color: var(--wine-dark);
+    transform: scale(1.08);
+}
+
+.counter {
+    font-family: 'IM Fell English', serif;
+    color: #e9d2ad;
+    font-size: 16px;
+    letter-spacing: 3px;
+    min-width: 85px;
+    text-align: center;
+}
+
+/* --------------------------------
+   INSTRUCTIONS
+-------------------------------- */
+
+.instruction {
+    margin-top: 23px;
+    text-align: center;
+    font-family: 'IM Fell English', serif;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #e3c9a2;
+    font-style: italic;
+}
+
+/* --------------------------------
+   FOOTER
+-------------------------------- */
+
+.footer {
+    margin-top: 45px;
+    text-align: center;
+    color: #d6bd99;
+    font-family: 'IM Fell English', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: .9;
+}
+
+.footer-line {
+    width: 110px;
+    height: 1px;
+    background: #b18c5b;
+    margin: 13px auto;
+}
+
+.footer-signature {
+    font-family: 'Mrs Saint Delafield', cursive;
+    font-size: 35px;
+    color: #e4c99e;
+    letter-spacing: 0;
+    transform: rotate(-3deg);
+}
+
+/* --------------------------------
+   RESPONSIVE
+-------------------------------- */
+
+@media (max-width: 650px) {
+
+    .page {
+        padding: 35px 12px 45px;
+    }
+
+    .carousel-area {
+        min-height: 420px;
+        margin-top: 25px;
+    }
+
+    .carousel,
+    .card {
+        width: 250px;
+        height: 355px;
+    }
+
+    .card.left {
+        transform: translateX(-110px) scale(.72) rotateY(15deg);
+        opacity: .55;
+    }
+
+    .card.right {
+        transform: translateX(110px) scale(.72) rotateY(-15deg);
+        opacity: .55;
+    }
+
+    .card.hidden-left {
+        transform: translateX(-260px) scale(.5);
+        opacity: 0;
+    }
+
+    .card.hidden-right {
+        transform: translateX(260px) scale(.5);
+        opacity: 0;
+    }
+
+    .front-title {
+        font-size: 24px;
+    }
+
+    .back-text {
+        font-size: 18px;
+    }
+
+    .intro {
+        font-size: 17px;
+        padding: 0 12px;
+    }
+
+    .controls {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 370px) {
+    .carousel,
+    .card {
+        width: 230px;
+        height: 340px;
+    }
+
+    .card.left {
+        transform: translateX(-85px) scale(.68);
+    }
+
+    .card.right {
+        transform: translateX(85px) scale(.68);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-mark mark-one">written in the quiet hours</div>
+<div class="background-mark mark-two">for the one who feels like home</div>
+
+<div class="ink-blot blot-one"></div>
+<div class="ink-blot blot-two"></div>
+
+<main class="page">
+
+    <header>
+        <p class="top-note">A small collection of observations · No. 02</p>
+
+        <h1 class="heading">
+            Ten Little Things
+            <span>about you</span>
+        </h1>
+
+        <div class="header-line"></div>
+
+        <p class="intro">
+            Some things are too little to be called extraordinary,
+            and yet somehow, they are the very things
+            that make a person unforgettable.
+        </p>
+    </header>
+
+
+    <section class="carousel-area">
+        <div class="carousel" id="carousel"></div>
+    </section>
+
+
+    <div class="controls">
+
+        <button class="nav-button" id="prev" aria-label="Previous card">
+            &#8592;
+        </button>
+
+        <div class="counter" id="counter">
+            01 / 10
+        </div>
+
+        <button class="nav-button" id="next" aria-label="Next card">
+            &#8594;
+        </button>
+
+    </div>
+
+    <p class="instruction">
+        Turn each little card over; there is something written on the other side.
+    </p>
+
+
+    <footer class="footer">
+        <div class="footer-line"></div>
+        A COLLECTION MADE WITH PARTICULAR AFFECTION
+        <div class="footer-signature">from Rudra</div>
+    </footer>
+
+</main>
+
+
+<script>
+
+/* --------------------------------
+   THE TEN LITTLE THINGS
+   Edit the titles and messages here.
+-------------------------------- */
+
+const reasons = [
+
+    {
+        title: "The way you care",
+        subtitle: "A detail I never ever overlook",
+        text: "There is something about the way you care. Sometimes it is in the smallest things, the things you probably do without even thinking. But I notice them. I notice more than you know.Trust me man",
+        icon: "care"
+    },
+
+    {
+        title: "Your little habits",
+        subtitle: "The things that are so you",
+        text: "I don't think you realise how much I adore your little habits. The ordinary things you do, the way you say certain things,Your walk and all those tiny details that make you unmistakably you.",
+        icon: "habits"
+    },
+
+    {
+        title: "Your presence",
+        subtitle: "Even on the quietest days",
+        text: "You have this way of making things feel a little less heavy just by being there. Even when there is nothing extraordinary happening, having you around makes an ordinary moment feel worth remembering.",
+        icon: "presence"
+    },
+
+    {
+        title: "Your smile",
+        subtitle: "A sight worth keeping",
+        text: "I hope you never underestimate how lovely your smile is.like MANNNNNNN It is one of those things I could never get tired of seeing, no matter how many times I have seen it before.",
+        icon: "smile"
+    },
+
+    {
+        title: "Your way with words",
+        subtitle: "Even the silly ones",
+        text: "I love the way you talk, the things you say,specially your accent and even the nonsense that somehow becomes my favourite part of a conversation. You make words feel like little memories.",
+        icon: "words"
+    },
+
+    {
+        title: "Your softness",
+        subtitle: "A side of you I treasure",
+        text: "There is a softness in you that I hope the world never takes away. I love the gentle parts of you, the thoughtful parts, and the parts you may not even realise are beautiful.",
+        icon: "softness"
+    },
+
+    {
+        title: "Your little world",
+        subtitle: "All the things that make you",
+        text: "Your favourite things, your opinions, your interests, the way you look at the world. I love getting to know all these little pieces of you, one detail at a time.",
+        icon: "world"
+    },
+
+    {
+        title: "The way you listen",
+        subtitle: "A kindness of its own",
+        text: "Being heard is such a small thing until someone makes you feel that your words matter(tho you do inturupt sometimes...everytime). I love those moments when you listen, understand, and make space for what I have to say.",
+        icon: "listen"
+    },
+
+    {
+        title: "Your existence",
+        subtitle: "A rather wonderful coincidence",
+        text: "Sometimes I think about how many little things had to happen for our paths to cross. And somehow, in this enormous world, there is you. I am glad there is you.",
+        icon: "existence"
+    },
+
+    {
+        title: "Simply being you",
+        subtitle: "My favourite of them all",
+        text: "I could write about a hundred little things, and still there would be more left unsaid. But perhaps this is the simplest truth: I LOVE you, not for one particular thing, but for being entirely, wonderfully you.",
+        icon: "you"
+    }
+
+];
+
+
+/* --------------------------------
+   ENGRAVED SVG ILLUSTRATIONS
+   No emojis. Only vintage line art.
+-------------------------------- */
+
+const illustrations = {
+
+    care: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M60 94 C42 80 23 67 23 46 C23 27 45 22 60 42 C75 22 97 27 97 46 C97 67 78 80 60 94Z"/>
+        <path d="M60 88 C48 76 32 65 32 48"/>
+        <path d="M60 88 C72 76 88 65 88 48"/>
+        <path d="M43 55 C49 47 54 45 60 44 C66 45 71 47 77 55"/>
+        <path d="M48 63 L60 73 L72 63"/>
+    </svg>`,
+
+    habits: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M60 15 C40 35 35 50 60 103"/>
+        <path d="M60 103 C85 75 89 47 60 15"/>
+        <path d="M58 37 C42 22 30 33 42 48 C49 55 57 50 58 37Z"/>
+        <path d="M62 57 C82 38 94 52 79 66 C70 73 63 68 62 57Z"/>
+        <path d="M59 78 C40 63 28 78 44 91 C52 97 59 89 59 78Z"/>
+    </svg>`,
+
+    presence: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M20 88 L100 88"/>
+        <path d="M30 88 C30 60 44 43 60 43 C76 43 90 60 90 88"/>
+        <path d="M60 43 L60 17"/>
+        <path d="M48 29 L60 17 L72 29"/>
+        <path d="M42 88 L42 72 M78 88 L78 72"/>
+        <path d="M49 59 C54 52 66 52 71 59"/>
+    </svg>`,
+
+    smile: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M18 61 C30 30 90 30 102 61"/>
+        <path d="M18 61 C35 91 85 91 102 61"/>
+        <path d="M37 57 C42 51 49 51 54 57"/>
+        <path d="M66 57 C71 51 78 51 83 57"/>
+        <path d="M42 70 C52 84 68 84 78 70"/>
+        <path d="M60 13 L60 24 M13 60 L24 60 M96 60 L107 60"/>
+    </svg>`,
+
+    words: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M20 25 H100 V78 H62 L42 96 V78 H20 Z"/>
+        <path d="M35 43 H85 M35 54 H75 M35 65 H65"/>
+        <path d="M76 90 L94 104 L94 83"/>
+        <path d="M76 90 H94"/>
+    </svg>`,
+
+    softness: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M60 103 C30 77 22 49 41 27 C51 16 62 20 60 39 C64 20 76 16 86 27 C105 49 90 77 60 103Z"/>
+        <path d="M60 39 C54 54 48 69 60 103"/>
+        <path d="M60 63 C48 49 37 51 31 61"/>
+        <path d="M60 75 C76 57 87 60 92 68"/>
+    </svg>`,
+
+    world: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="60" cy="60" r="43"/>
+        <ellipse cx="60" cy="60" rx="19" ry="43"/>
+        <path d="M18 60 H102 M27 40 H93 M27 80 H93"/>
+        <path d="M60 17 C48 33 48 86 60 103"/>
+        <path d="M60 17 C72 33 72 86 60 103"/>
+    </svg>`,
+
+    listen: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M35 62 V49 C35 31 46 20 60 20 C75 20 85 32 85 49 V65"/>
+        <path d="M35 62 C25 59 20 67 23 80 C26 91 35 93 42 87 V65"/>
+        <path d="M85 62 C95 59 100 67 97 80 C94 91 85 93 78 87 V65"/>
+        <path d="M43 88 C48 101 70 104 81 91"/>
+        <path d="M60 37 C50 37 46 46 46 56"/>
+    </svg>`,
+
+    existence: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="60" cy="60" r="36"/>
+        <path d="M60 8 V24 M60 96 V112 M8 60 H24 M96 60 H112"/>
+        <path d="M60 33 L67 53 L87 60 L67 67 L60 87 L53 67 L33 60 L53 53Z"/>
+        <circle cx="60" cy="60" r="5"/>
+    </svg>`,
+
+    you: `
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M60 100 C38 82 23 64 23 44 C23 22 48 17 60 39 C72 17 97 22 97 44 C97 64 82 82 60 100Z"/>
+        <path d="M60 39 V100"/>
+        <path d="M40 57 C47 52 54 52 60 57"/>
+        <path d="M60 57 C66 52 73 52 80 57"/>
+    </svg>`
+
+};
+
+
+/* --------------------------------
+   CREATE CARDS
+-------------------------------- */
+
+const carousel = document.getElementById("carousel");
+
+reasons.forEach((reason, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+
+        <div class="card-inner">
+
+            <div class="card-front">
+
+                <span class="corner corner-tl">❧</span>
+                <span class="corner corner-tr">❧</span>
+                <span class="corner corner-bl">❧</span>
+                <span class="corner corner-br">❧</span>
+
+                <div class="card-number">
+                    NO. ${String(index + 1).padStart(2, "0")}
+                </div>
+
+                <div class="front-content">
+
+                    <div class="engraving">
+                        ${illustrations[reason.icon]}
+                    </div>
+
+                    <p class="front-small">
+                        A little observation
+                    </p>
+
+                    <h2 class="front-title">
+                        ${reason.title}
+                    </h2>
+
+                    <p class="front-subtitle">
+                        ${reason.subtitle}
+                    </p>
+
+                    <p class="front-bottom">
+                        Turn to discover
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-back">
+
+                <div class="back-content">
+
+                    <p class="back-number">
+                        A note from the heart · ${String(index + 1).padStart(2, "0")}
+                    </p>
+
+                    <h2 class="back-title">
+                        ${reason.title}
+                    </h2>
+
+                    <div class="back-divider"></div>
+
+                    <p class="back-text">
+                        ${reason.text}
+                    </p>
+
+                    <div class="back-signature">
+                        always, Rudra
+                    </div>
+
+                    <div class="back-ornament">
+                        ❦
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+    card.addEventListener("click", () => {
+
+        if (card.classList.contains("active")) {
+            card.classList.toggle("flipped");
+        } else {
+            const clickedIndex = Array.from(carousel.children).indexOf(card);
+            currentIndex = clickedIndex;
+            updateCarousel();
+        }
+
+    });
+
+    carousel.appendChild(card);
+
+});
+
+
+/* --------------------------------
+   CAROUSEL FUNCTIONALITY
+-------------------------------- */
+
+const cards = document.querySelectorAll(".card");
+
+let currentIndex = 0;
+
+function updateCarousel() {
+
+    cards.forEach((card, index) => {
+
+        card.classList.remove(
+            "active",
+            "left",
+            "right",
+            "hidden-left",
+            "hidden-right",
+            "flipped"
+        );
+
+        const difference = index - currentIndex;
+
+        if (difference === 0) {
+            card.classList.add("active");
+        }
+
+        else if (difference === -1) {
+            card.classList.add("left");
+        }
+
+        else if (difference === 1) {
+            card.classList.add("right");
+        }
+
+        else if (difference < 0) {
+            card.classList.add("hidden-left");
+        }
+
+        else {
+            card.classList.add("hidden-right");
+        }
+
+    });
+
+    document.getElementById("counter").textContent =
+        `${String(currentIndex + 1).padStart(2, "0")} / ${String(reasons.length).padStart(2, "0")}`;
+
+}
+
+
+document.getElementById("next").addEventListener("click", () => {
+
+    currentIndex = (currentIndex + 1) % reasons.length;
+    updateCarousel();
+
+});
+
+
+document.getElementById("prev").addEventListener("click", () => {
+
+    currentIndex = (currentIndex - 1 + reasons.length) % reasons.length;
+    updateCarousel();
+
+});
+
+
+/* --------------------------------
+   KEYBOARD NAVIGATION
+-------------------------------- */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "ArrowRight") {
+        currentIndex = (currentIndex + 1) % reasons.length;
+        updateCarousel();
+    }
+
+    if (event.key === "ArrowLeft") {
+        currentIndex = (currentIndex - 1 + reasons.length) % reasons.length;
+        updateCarousel();
+    }
+
+});
+
+
+/* INITIALISE */
+
+updateCarousel();
+
+</script>
+
+</body>
+</html>
