@@ -1,213 +1,508 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Eternal Bouquet</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Kavya Chronicle</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
 
-        body {
-            overflow: hidden;
-            background: #32151f;
-            font-family: Georgia, serif;
-        }
+<style>
+:root {
+    --paper: #f2e8d5;
+    --ink: #25211d;
+    --wine: #713747;
+    --muted: #796b5e;
+    --line: #9c8975;
+}
 
-        canvas {
-            display: block;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .heading {
-            position: fixed;
-            top: 28px;
-            width: 100%;
-            text-align: center;
-            color: #d8c0b5;
-            letter-spacing: 4px;
-            font-size: 13px;
-            z-index: 5;
-        }
+body {
+    margin: 0;
+    background: #302a27;
+    color: var(--ink);
+    font-family: 'Libre Baskerville', serif;
+}
 
-        .controls {
-            position: fixed;
-            bottom: 30px;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            z-index: 5;
-        }
+.newspaper {
+    width: min(1150px, 95%);
+    margin: 35px auto;
+    padding: 45px 55px;
+    background:
+        radial-gradient(circle at 15% 20%, #ffffff30, transparent 35%),
+        var(--paper);
+    box-shadow: 0 10px 50px #0008;
+}
 
-        button {
-            padding: 12px 25px;
-            background: transparent;
-            border: 1px solid #b99b69;
-            color: #ead9ce;
-            letter-spacing: 2px;
-            cursor: pointer;
-            font-family: Georgia, serif;
-        }
+.masthead {
+    text-align: center;
+    border-bottom: 4px double var(--ink);
+    padding-bottom: 18px;
+}
 
-        button:hover {
-            background: #6b3545;
-        }
+.masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 78px);
+    margin: 0;
+    letter-spacing: -3px;
+}
 
-        .hint {
-            position: fixed;
-            bottom: 85px;
-            width: 100%;
-            text-align: center;
-            color: #c7aaa9;
-            font-size: 12px;
-            letter-spacing: 1px;
-            pointer-events: none;
-        }
-    </style>
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--wine);
+    margin-top: 8px;
+}
+
+.edition {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: 'Special Elite', cursive;
+    font-size: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+}
+
+.quote {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    margin: 22px 0;
+}
+
+.label {
+    text-align: center;
+    font-family: 'Special Elite', cursive;
+    color: var(--wine);
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin: 24px 0 10px;
+}
+
+.main-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 55px);
+    text-align: center;
+    line-height: 1.12;
+    margin: 5px auto 22px;
+    max-width: 950px;
+}
+
+.main-photo {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    border: 7px solid #e6d8c1;
+    outline: 1px solid var(--line);
+}
+
+.caption {
+    font-family: 'Special Elite', cursive;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 9px 0 25px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.column {
+    min-width: 0;
+    border-right: 1px solid var(--line);
+    padding-right: 17px;
+}
+
+.column:last-child {
+    border: none;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.2;
+    margin: 8px 0 12px;
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 19px;
+    margin: 15px 0 9px;
+}
+
+p, li {
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+ul {
+    padding-left: 18px;
+}
+
+.section {
+    border-top: 3px double var(--ink);
+    margin-top: 35px;
+    padding-top: 15px;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    border: 4px solid #e3d4bd;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border: 5px solid #e4d6bf;
+}
+
+.weather {
+    background: #e8dcc8;
+    padding: 17px;
+    border: 1px solid var(--line);
+}
+
+.letter {
+    max-width: 850px;
+    margin: auto;
+    font-size: 14px;
+    line-height: 2.1;
+    text-align: justify;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--wine);
+    font-size: 22px;
+}
+
+.footer {
+    text-align: center;
+    border-top: 4px double var(--ink);
+    margin-top: 40px;
+    padding-top: 20px;
+    font-family: 'Special Elite', cursive;
+    letter-spacing: 2px;
+    color: var(--wine);
+}
+
+.page-break {
+    border-top: 2px dashed var(--line);
+    margin: 45px 0;
+}
+
+@media(max-width: 750px) {
+    .newspaper {
+        padding: 25px 18px;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    .column {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 15px;
+    }
+
+    .main-photo {
+        height: 400px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-grid img {
+        height: 180px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .newspaper {
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .page-break {
+        break-before: page;
+    }
+
+    @page {
+        size: A3 portrait;
+        margin: 12mm;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="heading">
-        A BOUQUET MADE OF LITTLE PIECES OF YOU
-    </div>
+<main class="newspaper">
 
-    <div class="hint">
-        CLICK A FLOWER TO DISCOVER ITS MEANING
-    </div>
+<header class="masthead">
+    <h1>THE KAVYA CHRONICLE</h1>
+    <div class="subtitle">THE DAILY REPORT OF AN EXTRAORDINARY HUMAN</div>
+</header>
 
-    <div class="controls">
-        <button id="frontView">FRONT VIEW</button>
-        <button id="topView">TOP VIEW</button>
-    </div>
+<div class="edition">
+    <span>SPECIAL PERSONAL EDITION</span>
+    <span>VOL. 01</span>
+    <span>EXCLUSIVELY FOR KAVYA PAREKH</span>
+</div>
 
-    <script type="module">
+<div class="quote">
+    "Some people make the news. Some people become someone's favourite story... MY favourite story!!"
+</div>
 
-        import * as THREE from
-        "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+<div class="label">BREAKING NEWS</div>
 
-        import { createBouquet } from "./assets/flowers/bouquet.js";
+<h2 class="main-headline">
+    LOCAL BOY QUIETLY BECOMES SOMEONE'S ENTIRE FAVOURITE PERSON
+</h2>
 
-        // SCENE
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color("#32151f");
+<img class="main-photo" src="images/photo-2.jpg" alt="The main front page photograph">
 
-        // CAMERA
-        const camera = new THREE.PerspectiveCamera(
-            45,
-            window.innerWidth / window.innerHeight,
-            0.1,
-            100
-        );
+<div class="caption">
+    THE SUBJECT OF TODAY'S MOST IMPORTANT INVESTIGATION
+</div>
 
-        camera.position.set(0, 0.25, 8.5);
-        camera.lookAt(0, 0, 0);
+<div class="columns">
 
-        // RENDERER
-        const renderer = new THREE.WebGLRenderer({
-            antialias: true
-        });
+    <section class="column">
+        <h3>The Story So Far</h3>
 
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
+        <p>
+        In an unexpected turn of events a certain individual named
+        Kavya parekh has managed to occupy a rather significant amount
+        of space in someone's everyday thoughts.
+        </p>
 
-        document.body.appendChild(renderer.domElement);
+        <p>
+        Sources confirm that his presence has become a regular part
+        of ordinary moments, random conversations, unnecessary smiles,
+        and thoughts that appear without prior notice.
+        </p>
 
-        // LIGHTING
-        scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+        <p>
+        Experts are still investigating how one person can become
+        this important without even trying at all.
+        </p>
+    </section>
 
-        const warmLight = new THREE.DirectionalLight(0xffe5c2, 3);
-        warmLight.position.set(4, 6, 5);
-        scene.add(warmLight);
+    <section class="column">
+        <h3>THE KAVYA EFFECT: AN UNEXPLAINED PHENOMENON</h3>
 
-        const softLight = new THREE.DirectionalLight(0xd6b5ff, 1.5);
-        softLight.position.set(-4, 2, -3);
-        scene.add(softLight);
+        <p>Researchers have identified several unusual symptoms associated with the presence of one particular person.</p>
 
-        // BOUQUET
-        const bouquet = createBouquet(THREE);
-        scene.add(bouquet);
+        <ul>
+            <li>Smiling at the phone for absolutely no reason.</li>
+            <li>Remembering the smallest details of conversations.</li>
+            <li>Randomly missing someone in the middle of an ordinary day.</li>
+            <li>Finding certain songs suddenly more meaningful.</li>
+            <li>Wanting to share even the most insignificant things.</li>
+            <li>Looking forward to conversations that have not even happened yet.</li>
+        </ul>
 
-        bouquet.position.set(0, -0.3, 0);
+        <p>
+        The condition appears to be long-term, with no known cure currently available.
+        </p>
 
-        // FLOWER CLICK DETECTION
-        const raycaster = new THREE.Raycaster();
-        const pointer = new THREE.Vector2();
+        <p><b>The only recommended treatment is more time together. And a picnh of trust.</b></p>
+    </section>
 
-        renderer.domElement.addEventListener("click", (event) => {
+    <section class="column">
+        <h3>MEET THE MAN OF THE EDITION</h3>
 
-            pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-            pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        <img class="profile-photo" src="images/photo-6.jpg" alt="Kavya portrait">
 
-            raycaster.setFromCamera(pointer, camera);
+        <p>
+        <b>Name:</b> Kavya parekh<br>
+        <b>Known for:</b> Being cute,smart,hot,intelligent,hot,and sexy ar the same time.<br>
+        <b>Special abilities:</b> Making ordinary moments memorable, having the most unexpected conversations, and being ridiculously important to someone.<br>
+        <b>Favourite weather:</b> Winter morning sunshine.<br>
+        <b>Favourite flower:</b> Tulip.<br>
+        <b>Favourite colours:</b> Purple, maroon and white.<br>
+        <b>Preferred scenery:</b> Mountains, greenery and a beautiful sunrise.ohh how can i forget my face and his own body!!
+        </p>
 
-            const hits = raycaster.intersectObject(bouquet, true);
+        <p>
+        A closer investigation reveals that the subject has a particular appreciation for little things, including grass, winter mornings and desserts that deserve their own appreciation column.
+        </p>
 
-            for (const hit of hits) {
+        <p>The editorial team has concluded that he is, indeed, a rather interesting person.</p>
+    </section>
 
-                let current = hit.object;
+</div>
 
-                while (current && !current.userData.flowerSlug) {
-                    current = current.parent;
-                }
+<div class="page-break"></div>
 
-                if (current && current.userData.flowerSlug) {
+<div class="label">PEOPLE • WEATHER • CULTURE</div>
+<h2 class="main-headline">A CLOSER LOOK AT THE SUBJECT</h2>
 
-                    window.location.href =
-                        `flower.html?flower=${current.userData.flowerSlug}`;
+<div class="columns">
 
-                    break;
-                }
-            }
-        });
+    <section class="column">
+        <h3>WEATHER REPORT</h3>
+        <p><b>FORECAST FOR THE WORLD OF KAVYA</b></p>
 
-       // VIEW BUTTONS
+        <div class="weather">
+            <p><b>Morning:</b> A generous amount of winter sunshine.</p>
+            <p><b>Afternoon:</b> Chances of random conversations and unexpected happiness.</p>
+            <p><b>Evening:</b> A slight possibility of missing someone.</p>
+            <p><b>Night:</b> High probability of overthinking, late-night thoughts and receiving affection from a certain person. Much more extra pro max sleep.</p>
+            <p><b>Overall forecast:</b> Beautifully unpredictable, with a 100% chance of being loved.</p>
+        </div>
 
-document.getElementById("frontView").addEventListener("click", () => {
+        <img class="profile-photo" src="images/photo-4.jpg" alt="Night photograph">
+        <div class="caption">A late-evening sighting from the personal archive.</div>
+    </section>
 
-    bouquet.rotation.x = 0;
-    bouquet.rotation.z = 0;
+    <section class="column">
+        <h3>ENTERTAINMENT & CULTURE</h3>
+        <p><b>THE LITTLE THINGS THAT MAKE KAVYA, KAVYA!!</b></p>
 
-    camera.up.set(0, 1, 0);
-    camera.position.set(0, 0.25, 8.5);
-    camera.lookAt(0, 0, 0);
+        <p>A few cultural observations from our editorial desk:</p>
 
-});
+        <p>
+        <b>Favourite face:</b> Rudra pandya's.<br>
+        <b>Favourite season:</b> eEvery second spent with rudra pandya.<br>
+        <b>Favourite scenery:</b> Rudra pandyaaa.<br>
+        <b>Favourite weather:</b> Sunshine on a winter morning.<br>
+        <b>Favourite desserts:</b> Rasmalai, anjeer roll and nankhatai.<br>
+        <b>Cartoon favourite:</b> Mirror.<br>
+        <b>Anime favourite:</b> Dr. Tenma.
+        </p>
 
-document.getElementById("topView").addEventListener("click", () => {
-    bouquet.rotation.x = -Math.PI / 2;
-    bouquet.rotation.z = 0;
+        <p>The editorial team would also like to acknowledge his excellent taste in appreciating a good sunrise.</p>
 
-    camera.up.set(0, 0, -1);
-    camera.position.set(0, 8.5, 0);
-    camera.lookAt(0, 0, 0);
-});
-        // ANIMATION
-        function animate() {
-            requestAnimationFrame(animate);
-            bouquet.rotation.y += 0.001;
-            renderer.render(scene, camera);
-        }
+        <img class="profile-photo" src="images/photo-7.jpg" alt="Headphones selfie">
+        <div class="caption">An entirely serious and highly professional expression.</div>
+    </section>
 
-        animate();
+    <section class="column">
+        <h3>FROM THE PICTURE DESK</h3>
 
-        // RESIZE
-        window.addEventListener("resize", () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
+        <img class="profile-photo" src="images/photo-1.jpg" alt="Couple photograph">
+        <div class="caption">Two people. One frame. Quite a lot of affection.</div>
 
-    </script>
+        <br>
+
+        <img class="profile-photo" src="images/photo-3.jpg" alt="Walking photograph">
+        <div class="caption">A small moment, preserved for the record.</div>
+
+        <br>
+
+        <img class="profile-photo" src="images/photo-8.jpg" alt="Flexing photograph">
+        <div class="caption">Additional evidence of the subject's many talents.</div>
+    </section>
+
+</div>
+
+<div class="page-break"></div>
+
+<div class="label">SPECIAL EDITION • THE EDITOR'S PRIVATE COLUMN</div>
+
+<h2 class="main-headline">A NOTE FROM THE EDITOR</h2>
+
+<div class="letter">
+
+<p>Dear Kavya,</p>
+
+<p>
+Give me less than a minute and i am goona convince you why casual relationships are litrelyy the best thing in the entire world and why you should be in one too.
+</p>
+
+<p>
+Let's start by knowing why i would do casuals...cuz ofcourese why not!1
+</p>
+
+<p>
+I would casually bbring the warmth i felt whin i was eight wrapped up in my mum's arm and drape it over you because you're cold or i'll sing your favourite song again and again, over and again until i loose my my voice when i do, i learn to say it again that I LOVE YOU.
+</p>
+
+<p>
+I would casually take the spark in my eyes, put it in your hands which will lit up the skies, and i'll tell the world it's ALL YOU that where it all lies.
+</p>
+
+<p>
+I belived there are no gods in this world but on my last day i'll be on my kness they'll ask me to pray and that time the words coming out my mouth will be nothing more but your name, your say.
+</p>
+
+<p>
+And then tey'll all know i am a maniac and they might spare metoo.
+</p>
+
+<p>
+they will know know that i have willinglychoosen my death and it's all calm cuz you're my blue .
+</p>
+
+<p>
+i'll casulally earse everything about me that isn't related to youbeacuse anybody who lmows me should know you!!
+</p>
+
+<p>
+I'll take all your nightmares so that you sleep at peace ... to be yours casually, what a beautifull place to be.
+</p>
+
+<p>
+I am I am I am beacause of you because darling if you ask me if i can do casuals ... i would say OFCOURSE!!
+</p>
+
+<p class="signature">
+With love,<br>
+The Editor
+</p>
+
+</div>
+
+<div class="photo-grid">
+    <img src="images/photo-5.jpg" alt="Portrait">
+    <img src="images/photo-6.jpg" alt="Portrait">
+    <img src="images/photo-2.jpg" alt="Portrait">
+</div>
+
+<footer class="footer">
+    END OF THIS EDITION<br>
+    <span style="font-size:11px;">THE STORY, OF COURSE, CONTINUES.</span>
+</footer>
+
+</main>
 
 </body>
 </html>
-
